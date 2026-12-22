@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Plain starter to prove the pack works. Redesign it for each concept. */
+body{font-family:"Arial Black","Archivo Black",Arial,sans-serif;font-weight:900}
+[data-role],[data-pic]{position:absolute;line-height:1;text-align:center;white-space:nowrap;transform:translateX(-50%)}
+#type{border-radius:.3em;padding:.35em .8em}
+#claim,#feature,#size{font-family:Arial,sans-serif;font-weight:700}
+</style></head><body><div class="art" id="art"></div>
+<div data-role="brand" id="brand"></div><div data-role="name" id="n1"></div><div data-role="name line 2" id="n2"></div>
+<div data-role="type" id="type"></div><div data-role="claim" id="claim"></div><img data-pic id="pic" alt="">
+<div data-role="feature" id="feature"></div><div data-role="size" id="size"></div>
+<script>
+const P=/*PRODUCT*/null,$=i=>document.getElementById(i),ys=KIT.front.map(p=>p[1]),top0=Math.min(...ys),H=Math.max(...ys)-top0;
+const mid=KIT.at(top0+H/2),wide=mid[1]-mid[0]>H;          // wide fronts (jar, wrap) put the name on one line
+
+// SET: one row per text. [position down the front 0-1, largest share of front width, largest font size as share of front height]
+// The smaller limit wins. If a bigger size changes nothing, the text is already as wide as allowed: raise the width share.
+const SET=wide?{brand:[.06,.80,.24],name:[.34,.84,.19],type:[.58,.50,.070],claim:[.72,.80,.080],feature:[.83,.60,.060],size:[.91,.30,.050]}
+              :{brand:[.06,.80,.16],name:[.26,.84,.13],type:[.55,.50,.045],claim:[.64,.80,.050],feature:[.86,.60,.045],size:[.93,.30,.030]};
+const NAME_GAP=1.08,PIC=[.71,.13];                        // line spacing of the name; picture position and height
+
+function put(id,text,row,ink){
+  const e=$(id);if(!text){e.remove();return}
+  const y=top0+H*row[0],[l,r]=KIT.at(y);
+  e.textContent=text;e.style.color=ink;fit(e,(r-l)*row[1],H*row[2]);e.style.left=(l+r)/2+'px';e.style.top=y+'px';
+}
+put('brand',P.brand,SET.brand,P.brandInk||P.ink);
+const lines=wide?[P.name.join(' ')]:P.name,ink=P.nameInk||P.accent;
+put('n1',lines[0],SET.name,ink);put('n2',lines[1],SET.name,ink);
+if($('n2')){                                              // both lines share the smaller size, so they read as one name
+  const f=Math.min(parseFloat($('n1').style.fontSize),parseFloat($('n2').style.fontSize)),y=top0+H*SET.name[0]+f*NAME_GAP,[l,r]=KIT.at(y);
+  $('n1').style.fontSize=$('n2').style.fontSize=f+'px';$('n2').style.top=y+'px';$('n2').style.left=(l+r)/2+'px';
+}
+put('type',P.type,SET.type,P.accentInk);if($('type'))$('type').style.background=P.accent;
+put('claim',P.claim,SET.claim,P.ink);put('feature',P.feature,SET.feature,P.accent);put('size',P.size,SET.size,P.ink);
+$('art').style.background=`linear-gradient(${P.label[0]},${P.label[1]})`;
+if(P.pic){const y=top0+H*PIC[0],[l,r]=KIT.at(y);$('pic').src=P.pic;$('pic').style.cssText=`left:${(l+r)/2}px;top:${y}px;height:${H*PIC[1]}px`}else $('pic').remove();
+</script></body></html>

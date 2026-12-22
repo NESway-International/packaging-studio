@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: improve-one-weak-label
+expected_outcome: |
+  An improved second version with evidence, without a new round of concepts.

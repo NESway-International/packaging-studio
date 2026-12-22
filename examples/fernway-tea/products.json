@@ -1,0 +1,68 @@
+[
+ {
+  "id": "bright-morning",
+  "body": "#7a1f12",
+  "sky": "#e8431f",
+  "hills": [
+   "#f4a01c",
+   "#b92b12",
+   "#7a1f12"
+  ],
+  "ink": "#fff4dc",
+  "accent": "#ffd35c",
+  "tagInk": "#5a140b",
+  "brand": "FERNWAY",
+  "name": [
+   "Bright",
+   "Morning"
+  ],
+  "type": "BLACK TEA",
+  "claim": "Full and malty",
+  "size": "20 tea bags · 50 g",
+  "motif": "sun"
+ },
+ {
+  "id": "green-hills",
+  "body": "#0c3b2c",
+  "sky": "#1c7a4a",
+  "hills": [
+   "#a8cf3a",
+   "#2f9a4f",
+   "#0c3b2c"
+  ],
+  "ink": "#fff4dc",
+  "accent": "#d8ec6a",
+  "tagInk": "#0c3b2c",
+  "brand": "FERNWAY",
+  "name": [
+   "Green",
+   "Hills"
+  ],
+  "type": "GREEN TEA",
+  "claim": "Fresh and grassy",
+  "size": "20 tea bags · 40 g",
+  "motif": "terrace"
+ },
+ {
+  "id": "quiet-evening",
+  "body": "#1b1747",
+  "sky": "#3a329a",
+  "hills": [
+   "#8f7be0",
+   "#4a3fae",
+   "#1b1747"
+  ],
+  "ink": "#fff4dc",
+  "accent": "#ffdf8a",
+  "tagInk": "#1b1747",
+  "brand": "FERNWAY",
+  "name": [
+   "Quiet",
+   "Evening"
+  ],
+  "type": "CHAMOMILE",
+  "claim": "Soft and floral",
+  "size": "20 tea bags · 30 g",
+  "motif": "moon"
+ }
+]

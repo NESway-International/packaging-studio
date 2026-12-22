@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font-family:"Avenir Next","Futura","Century Gothic","Segoe UI",Arial,sans-serif;font-weight:900}
+[data-role]{position:absolute;line-height:1;white-space:nowrap}
+#type{padding:.42em .8em;border-radius:9em}#claim,#size{font-weight:700}
+svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body><div class="art"><svg id="art" viewBox="0 0 1200 1600"></svg></div>
+<div data-role="brand" id="brand"></div><div data-role="name" id="n1"></div><div data-role="name line 2" id="n2"></div>
+<div data-role="type" id="type"></div><div data-role="claim" id="claim"></div><div data-role="size" id="size"></div>
+<script>
+const P=/*PRODUCT*/null,$=i=>document.getElementById(i),L=300,W=600,C=600;
+// one line of text: element, words, x, y, width, colour, centre or left, largest size
+const put=(id,t,x,y,w,ink,mid,max=999)=>{const e=$(id);e.textContent=t;e.style.color=ink;fit(e,w,max);e.style.top=y+'px';e.style.left=x+'px';if(mid)e.style.transform='translateX(-50%)'};
+put('brand',P.brand,L,322,W,P.ink);
+put('n1',P.name[0],L,482,W,P.accent,0,132);put('n2',P.name[1],L,612,W,P.accent,0,132);      // one size on all three packs
+const f=Math.min(...['n1','n2'].map(i=>parseFloat($(i).style.fontSize)));$('n1').style.fontSize=$('n2').style.fontSize=f+'px';$('n2').style.top=482+f*.98+'px';
+put('type',P.type,L,788,250,P.tagInk,0,36);$('type').style.background=P.accent;
+const tag=$('type').getBoundingClientRect();put('claim',P.claim,tag.right+28,788,L+W-tag.right-28,P.ink,0,36);$('claim').style.top=(tag.top+tag.bottom)/2-$('claim').offsetHeight/2+'px';put('size',P.size,C,1368,330,P.ink,1);
+// the scene: same hills on every pack, so they join up on the shelf; the sky belongs to one tea
+const [h1,h2,h3]=P.hills,leaf=(x,y,s,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0-60C44-30 44 34 0 66C-44 34-44-30 0-60Z" fill="${c}"/><path d="M0-40V84" stroke="${P.body}" stroke-width="6" stroke-linecap="round"/></g>`;
+const sky={
+ sun:()=>[...Array(24)].map((_,i)=>`<path d="M600 1130L${600+620*Math.cos(i*Math.PI/12-.055)} ${1130+620*Math.sin(i*Math.PI/12-.055)}L${600+620*Math.cos(i*Math.PI/12+.055)} ${1130+620*Math.sin(i*Math.PI/12+.055)}Z" fill="${h1}" opacity=".26"/>`).join('')+`<circle cx="600" cy="1130" r="172" fill="${P.accent}"/>`+leaf(600,1062,.95,0,P.sky),
+ terrace:()=>[...Array(6)].map((_,i)=>`<path d="M200 ${980+i*36}Q600 ${850+i*44} 1000 ${980+i*36}V1500H200Z" fill="${i%2?h1:h2}"/>`).join('')+leaf(600,985,1.05,0,P.accent),
+ moon:()=>`<path d="M668 948A150 150 0 1 0 738 1160A122 122 0 1 1 668 948Z" fill="${P.accent}"/>`+[[345,960,9],[430,1060,6],[830,960,8],[880,1080,6],[770,1020,5],[350,1130,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${P.ink}"/>`).join('')+leaf(640,1066,.8,18,P.ink)}[P.motif];
+$('art').innerHTML=`<rect width="1200" height="1600" fill="${P.body}"/><path d="M0 0H1200V1210Q600 1290 0 1210Z" fill="${P.sky}"/><rect width="1200" height="920" fill="${P.body}"/><path d="M0 919H1200V1300H0Z" fill="${P.sky}"/><g clip-path="inset(0)">${sky()}</g><rect width="1200" height="919" fill="${P.body}"/>
+<path d="M200 1215Q400 1120 600 1200T1000 1190V1500H200Z" fill="${h1}"/><path d="M200 1265Q380 1180 600 1262T1000 1235V1500H200Z" fill="${h2}"/><path d="M200 1330Q420 1258 620 1325T1000 1310V1600H200Z" fill="${h3}"/>`;
+</script></body></html>
