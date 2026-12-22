@@ -1,0 +1,59 @@
+[
+ {
+  "id": "slow-burn",
+  "body": "#8a2a12",
+  "paper": "#ffe9c4",
+  "ink": "#2a0d08",
+  "flames": [
+   "#c8371b"
+  ],
+  "heat": 1,
+  "brand": "OLD HOB",
+  "name": [
+   "SLOW",
+   "BURN"
+  ],
+  "type": "CHIPOTLE HOT SAUCE",
+  "claim": "Smoky and mild",
+  "size": "150 ml"
+ },
+ {
+  "id": "quick-spark",
+  "body": "#4f7a1c",
+  "paper": "#ffe9c4",
+  "ink": "#12260b",
+  "flames": [
+   "#2f7d2c",
+   "#a5cf2b"
+  ],
+  "heat": 2,
+  "brand": "OLD HOB",
+  "name": [
+   "QUICK",
+   "SPARK"
+  ],
+  "type": "JALAPEÑO HOT SAUCE",
+  "claim": "Sharp and green",
+  "size": "150 ml"
+ },
+ {
+  "id": "full-blaze",
+  "body": "#d9520a",
+  "paper": "#ffe9c4",
+  "ink": "#2a0d08",
+  "flames": [
+   "#d42a12",
+   "#ff8a0f",
+   "#ffd02e"
+  ],
+  "heat": 3,
+  "brand": "OLD HOB",
+  "name": [
+   "FULL",
+   "BLAZE"
+  ],
+  "type": "HABANERO HOT SAUCE",
+  "claim": "Fruity and fierce",
+  "size": "150 ml"
+ }
+]

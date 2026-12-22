@@ -38,7 +38,7 @@ Rules the checks depend on:
 - `KIT.at(y)` gives the left and right edge of the front at height y; `fit(el, width)` sizes a line to a width.
 - Fonts: add `@font-face` with a file beside the template. Check the licence.
 
-`examples/fernway-tea` in the project repository shows a finished three-pack range made only with SVG.
+The `examples/` folder in the project repository shows four finished ranges made only with SVG: tea pouch, sauce bottle, soap box and candle jar.
 
 The kit handles straight front views. For angled packs or strong wraps, use it for the flat label and place it in another tool.
 

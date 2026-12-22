@@ -1,0 +1,59 @@
+[
+ {
+  "id": "salt-clay",
+  "body": "#f7d9cf",
+  "ink": "#7a1f2b",
+  "bar": [
+   "#e8604c",
+   "#f7a58f",
+   "#fff1ea",
+   "#b93a3a"
+  ],
+  "brand": "tidebar",
+  "name": [
+   "Salt",
+   "& Clay"
+  ],
+  "type": "SOAP BAR",
+  "claim": "Smooth, mineral lather",
+  "size": "120 g"
+ },
+ {
+  "id": "mint-charcoal",
+  "body": "#bfeadd",
+  "ink": "#0b3a3a",
+  "bar": [
+   "#17363b",
+   "#2fae93",
+   "#d9fff2",
+   "#0c2226"
+  ],
+  "brand": "tidebar",
+  "name": [
+   "Mint &",
+   "Charcoal"
+  ],
+  "type": "SOAP BAR",
+  "claim": "Cool, deep-clean feel",
+  "size": "120 g"
+ },
+ {
+  "id": "oat-honey",
+  "body": "#ffe3a1",
+  "ink": "#5b2c06",
+  "bar": [
+   "#f0a51e",
+   "#ffd875",
+   "#fff6dc",
+   "#c26a0c"
+  ],
+  "brand": "tidebar",
+  "name": [
+   "Oat &",
+   "Honey"
+  ],
+  "type": "SOAP BAR",
+  "claim": "Soft, creamy lather",
+  "size": "120 g"
+ }
+]

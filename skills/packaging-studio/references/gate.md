@@ -1,7 +1,7 @@
 # Rate and improve gate
 
 ## 1. Automatic checks
-`python3 scripts/kit.py check <project>/label [--version v1]` reports text or pictures leaving the print area, overlapping text, contrast over the real artwork, and measured sizes. With `--version` it checks that saved version; without it, the current files. Fix every FAIL and consider every `look`. Size against the leaders is yours to judge. It cannot judge beauty, spelling, likeness to competitors or missing content.
+`python3 scripts/kit.py check <project>/label [--version v1]` reports text or pictures leaving the print area, overlapping or squeezed text, contrast over the real artwork, and measured sizes. With `--version` it checks that saved version; without it, the current files. Fix every FAIL and consider every `look`. Size against the leaders is yours to judge. It cannot judge beauty, spelling, likeness to competitors or missing content.
 
 ## 2. Look, pass or fail
 Open every pack at full size, then the `sheet.png` (normal, small, grey, blurred). If an item cannot apply yet, such as leaders for a demo, write "not judged" and why. Do not count it as a pass.

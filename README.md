@@ -6,7 +6,21 @@ It works for bottles, sachets, pouches, tubes, jars, boxes and wraps, for one pr
 
 ![Three tea pouches made by the kit](docs/fernway-tea.png)
 
-*Fernway is a made-up brand. These labels are HTML and SVG on a drawn pouch, made without an image generator. Source: [`examples/fernway-tea`](examples/fernway-tea).*
+The same method should not give every brand the same look. More examples:
+
+**Old Hob hot sauce.** Loud. The flame gains a layer as the sauce gets hotter.
+
+![Three hot sauce bottles](docs/old-hob-hot-sauce.png)
+
+**Tidebar soap.** Fresh. The bar is cut open to show the layers of each recipe.
+
+![Three soap boxes](docs/tidebar-soap.png)
+
+**Lowlamp candles.** Quiet. One lamp sinks lower on the label as the evening gets later.
+
+![Three candle jars](docs/lowlamp-candle.png)
+
+*All four brands are made up. The labels are HTML and SVG on drawn packs, made without an image generator, so they are layout studies and not product photos. Sources are in [`examples/`](examples).*
 
 ## Install
 

@@ -19,6 +19,7 @@ class Kit(unittest.TestCase):
     def test_missing_picture(s): s.product(pic='nothing.png');s.fails('missing file')
     def test_overflow(s): s.layout('brand:[.06,.80,.16]','brand:[.06,1.4,.5]');s.fails('leaves the print area')
     def test_overlap(s): s.layout('NAME_GAP=1.08','NAME_GAP=.3');s.fails('overlaps')
+    def test_tight_spacing(s): s.layout('type:[.55,.50,.045],claim:[.64,','type:[.55,.50,.045],claim:[.590,');s.assertIn('almost touch',run('kit.py','check',s.d)[1])
     def test_script_error(s): s.layout("put('brand'","oops();put('brand'");s.fails('script error')
     def test_unusual_text(s):
         s.product(name=["Kid's </script>",'\u201c\u00c9t\u00e9\u201d & Co']);c,o=run('kit.py','check',s.d);s.assertEqual(c,0,o)

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "fig-leaf",
+  "body": "#5c6650",
+  "paper": "#efe9da",
+  "ink": "#2c3326",
+  "glow": "#c98f3c",
+  "y": 648,
+  "brand": "LOWLAMP",
+  "name": [
+   "Fig",
+   "Leaf"
+  ],
+  "type": "Scented candle",
+  "claim": "Six o’clock",
+  "size": "200 g"
+ },
+ {
+  "id": "cedar-smoke",
+  "body": "#6b3f2c",
+  "paper": "#efe9da",
+  "ink": "#3a1f14",
+  "glow": "#b4532a",
+  "y": 706,
+  "brand": "LOWLAMP",
+  "name": [
+   "Cedar",
+   "Smoke"
+  ],
+  "type": "Scented candle",
+  "claim": "Nine o’clock",
+  "size": "200 g"
+ },
+ {
+  "id": "night-iris",
+  "body": "#2b2a40",
+  "paper": "#efe9da",
+  "ink": "#232238",
+  "glow": "#6a5f9e",
+  "y": 764,
+  "brand": "LOWLAMP",
+  "name": [
+   "Night",
+   "Iris"
+  ],
+  "type": "Scented candle",
+  "claim": "Midnight",
+  "size": "200 g"
+ }
+]

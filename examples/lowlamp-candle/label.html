@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font-family:"Didot","Bodoni 72","Playfair Display",Georgia,serif;font-weight:400}#brand,#type,#claim,#size{font-family:"Avenir Next","Gill Sans",Arial,sans-serif;font-weight:500}#brand{letter-spacing:.22em}
+[data-role]{position:absolute;line-height:1;white-space:nowrap}svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body><div class="art"><svg id="art" viewBox="0 0 1200 1340"></svg></div>
+<div data-role="brand" id="brand"></div><div data-role="name" id="n1"></div><div data-role="name line 2" id="n2"></div><div data-role="type" id="type"></div><div data-role="claim" id="claim"></div><div data-role="size" id="size"></div>
+<script>
+const P=/*PRODUCT*/null,$=i=>document.getElementById(i);
+// one line of text: element, words, x, y, largest width, colour, align (0 left, .5 centre, 1 right), largest size
+const put=(id,t,x,y,w,ink,al=0,max=999)=>{const e=$(id);e.textContent=t;e.style.color=ink;fit(e,w,max);e.style.top=y+'px';e.style.left=x+'px';e.style.transform=`translateX(${-al*100}%)`};
+// the name stays put; one lamp sinks as the evening gets later
+$('art').innerHTML=`<rect x="330" y="470" width="540" height="620" fill="${P.paper}"/><circle cx="742" cy="${P.y}" r="78" fill="${P.glow}"/><rect x="330" y="${P.y}" width="540" height="1.5" fill="${P.ink}" opacity=".5"/><rect x="640" y="${P.y+2}" width="210" height="100" fill="${P.paper}"/>`;
+put('brand',P.brand,372,512,230,P.ink,0,28);put('claim',P.claim,828,512,150,P.ink,1,26);
+put('n1',P.name[0],368,792,330,P.ink,0,108);put('n2',P.name[1],368,894,330,P.ink,0,108);
+put('type',P.type,372,1034,220,P.ink,0,26);put('size',P.size,828,1034,80,P.ink,1,26);
+</script></body></html>

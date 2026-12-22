@@ -118,6 +118,9 @@ def checks(c,p,R,full,notext,noart,plate):
     for i,r in enumerate(T):
         for q in T[i+1:]:
             if any(hit(a,b) for a in core(r) for b in core(q)): F(f"{r['role']} overlaps {q['role']}")
+            elif r['cap'] and q['cap'] and not (r['role'].startswith('name') and q['role'].startswith('name')):   # lines of one name sit close on purpose
+                gap=min((max(a[1],b[1])-min(a[3],b[3]) for a in core(r) for b in core(q) if min(a[2],b[2])-max(a[0],b[0])>3),default=1e9)
+                if gap<.5*min(r['cap'],q['cap']): Y(f"{r['role']} and {q['role']} almost touch; give them more space")
         if any(hit(a,b) for a in core(r) for b in R['pics']): Y(f"picture box touches {r['role']}; make sure no word is covered")
         bg=np.asarray(notext).astype(float)/255;x0,y0,x1,y1=[int(max(0,v)) for v in r['box']];z=bg[y0:y1,x0:x1]
         ink=rgb(r['ink']) if r['ink'] else None

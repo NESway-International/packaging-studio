@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font-family:"Arial Rounded MT Bold","Nunito","Avenir Next",Arial,sans-serif;font-weight:800}
+[data-role]{position:absolute;line-height:1;white-space:nowrap}svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body><div class="art"><svg id="art" viewBox="0 0 1200 920"></svg></div>
+<div data-role="brand" id="brand"></div><div data-role="name" id="n1"></div><div data-role="name line 2" id="n2"></div><div data-role="type" id="type"></div><div data-role="claim" id="claim"></div><div data-role="size" id="size"></div>
+<script>
+const P=/*PRODUCT*/null,$=i=>document.getElementById(i);
+// one line of text: element, words, x, y, largest width, colour, align (0 left, .5 centre, 1 right), largest size
+const put=(id,t,x,y,w,ink,al=0,max=999)=>{const e=$(id);e.textContent=t;e.style.color=ink;fit(e,w,max);e.style.top=y+'px';e.style.left=x+'px';e.style.transform=`translateX(${-al*100}%)`};
+const [a,b,c,d]=P.bar,wave=(y,h,f)=>`<path d="M640 ${y}C740 ${y-70} 800 ${y+70} 900 ${y}S1060 ${y-60} 1180 ${y+10}V${y+h}C1060 ${y+h-60} 1000 ${y+h+50} 900 ${y+h}S740 ${y+h-80} 640 ${y+h}Z" fill="${f}"/>`;
+// the bar is cut open, so the layers of each recipe show
+$('art').innerHTML=`<rect width="1200" height="920" fill="${P.body}"/><clipPath id="k"><rect x="672" y="262" width="520" height="456" rx="96"/></clipPath><g clip-path="url(#k)"><rect x="640" width="560" height="920" fill="${a}"/>${wave(330,74,b)}${wave(404,40,c)}${wave(486,86,d)}${wave(572,30,c)}${wave(640,60,b)}</g><rect x="684" y="274" width="520" height="432" rx="84" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7"/>`;
+put('brand',P.brand,186,232,230,P.ink,0,74);
+put('n1',P.name[0],182,392,440,P.ink,0,104);put('n2',P.name[1],182,494,440,P.ink,0,104);
+const f=Math.min(...['n1','n2'].map(i=>parseFloat($(i).style.fontSize)));for(const i of['n1','n2'])$(i).style.fontSize=f+'px';$('n2').style.top=392+f*1.04+'px';
+put('claim',P.claim,186,654,400,P.ink,0,34);put('type',P.type,186,716,180,P.ink,0,28);put('size',P.size,586,716,90,P.ink,1,28);
+</script></body></html>

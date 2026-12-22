@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font-family:"Impact","Haettenschweiler","Arial Narrow",sans-serif}#brand,#type,#claim,#size{font-family:"Avenir Next Condensed","Arial Narrow",Arial,sans-serif;font-weight:800}
+[data-role]{position:absolute;line-height:1;white-space:nowrap}svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body><div class="art"><svg id="art" viewBox="0 0 1200 1600"></svg></div>
+<div data-role="brand" id="brand"></div><div data-role="name" id="n1"></div><div data-role="name line 2" id="n2"></div><div data-role="type" id="type"></div><div data-role="claim" id="claim"></div><div data-role="size" id="size"></div>
+<script>
+const P=/*PRODUCT*/null,$=i=>document.getElementById(i);
+// one line of text: element, words, x, y, largest width, colour, align (0 left, .5 centre, 1 right), largest size
+const put=(id,t,x,y,w,ink,al=0,max=999)=>{const e=$(id);e.textContent=t;e.style.color=ink;fit(e,w,max);e.style.top=y+'px';e.style.left=x+'px';e.style.transform=`translateX(${-al*100}%)`};
+// the flame grows with the heat: one, two or three layers
+const H=[0,.56,.67,.78][P.heat],flame=(s,c)=>`<path transform="translate(600 1112) scale(${s})" d="M0 0C-150 0-196-96-176-182C-164-236-128-262-122-318C-92-300-84-270-84-248C-52-290-40-340-58-404C28-364 66-300 66-236C84-250 92-272 92-296C150-250 186-190 178-126C170-46 100 0 0 0Z" fill="${c}"/>`;
+$('art').innerHTML=`<rect x="380" y="690" width="440" height="750" fill="${P.paper}"/>`+P.flames.map((c,i)=>flame(H*[.98,.68,.4][i],c)).join('')+`<rect x="380" y="1068" width="440" height="372" fill="${P.ink}"/>`;
+put('brand',P.brand,600,704,300,P.ink,.5,82);
+put('n1',P.name[0],600,1078,380,P.paper,.5,126);put('n2',P.name[1],600,1204,380,P.paper,.5,126);
+put('type',P.type,600,1344,380,P.flames.at(-1)=='#c8371b'?'#ff9a6b':P.flames.at(-1),.5,31);
+put('claim',P.claim,404,1396,200,P.paper,0,25);put('size',P.size,796,1396,90,P.paper,1,25);
+</script></body></html>
