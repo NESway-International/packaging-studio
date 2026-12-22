@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "packaging-studio",
   "owner": {
-    "name": "Packaging Studio contributors"
+    "name": "NESway"
   },
   "metadata": {
     "description": "Packaging and label design with Claude: study the leaders, plan distinct concepts, build labels in code with automatic checks, improve before showing, and make a skill for each brand."

@@ -1,9 +1,9 @@
 {
   "name": "packaging-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Packaging and label design with Claude: study the leaders, plan distinct concepts, build labels in code with automatic checks, improve before showing, and make a skill for each brand.",
   "author": {
-    "name": "Packaging Studio contributors"
+    "name": "NESway"
   },
   "license": "MIT",
   "keywords": [
